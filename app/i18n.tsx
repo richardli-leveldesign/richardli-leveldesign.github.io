@@ -41,6 +41,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     const savedLocale = window.localStorage.getItem(languageStorageKey);
     if (savedLocale === "en" || savedLocale === "zh") {
       setLocale(savedLocale);
+      setHasLoadedPreference(true);
+      return;
+    }
+
+    const browserLanguages = navigator.languages?.length ? navigator.languages : [navigator.language];
+    if (browserLanguages.some((language) => language.toLowerCase().startsWith("zh"))) {
+      setLocale("zh");
     }
     setHasLoadedPreference(true);
   }, []);
