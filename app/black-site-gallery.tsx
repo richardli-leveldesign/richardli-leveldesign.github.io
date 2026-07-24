@@ -13,6 +13,7 @@ declare global {
 type GalleryItem = {
   type: "video" | "image";
   src: string;
+  bilibiliSrc?: string;
   thumbnail: string;
   alt: string;
 };
@@ -21,6 +22,7 @@ const blackSiteGalleryItems: GalleryItem[] = [
   {
     type: "video" as const,
     src: "https://www.youtube.com/embed/7fnmoxMbTj8?enablejsapi=1&origin=https%3A%2F%2Frichardli-leveldesign.github.io&rel=0&vq=hd720",
+    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV12mgi6GESd&page=1&high_quality=1&danmaku=0",
     thumbnail: "https://img.youtube.com/vi/7fnmoxMbTj8/hqdefault.jpg",
     alt: "Black Site video",
   },
@@ -86,6 +88,7 @@ const hamsterballinGalleryItems: GalleryItem[] = [
   {
     type: "video" as const,
     src: "https://www.youtube.com/embed/gUAml3nPHnU?enablejsapi=1&origin=https%3A%2F%2Frichardli-leveldesign.github.io&rel=0&vq=hd720",
+    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV11Ugi6rE2X&page=1&high_quality=1&danmaku=0",
     thumbnail: "https://img.youtube.com/vi/gUAml3nPHnU/hqdefault.jpg",
     alt: "Hamsterballin' gameplay video",
   },
@@ -120,6 +123,7 @@ const fireflyGalleryItems: GalleryItem[] = [
   {
     type: "video" as const,
     src: "https://www.youtube.com/embed/N-Jp-nm15Kg?enablejsapi=1&origin=https%3A%2F%2Frichardli-leveldesign.github.io&rel=0&vq=hd720",
+    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV12mgi6GEH2&page=1&high_quality=1&danmaku=0",
     thumbnail: "https://img.youtube.com/vi/N-Jp-nm15Kg/hqdefault.jpg",
     alt: "Starfield: Firefly video",
   },
@@ -137,6 +141,7 @@ const pitStopGalleryItems: GalleryItem[] = [
   {
     type: "video" as const,
     src: "https://www.youtube.com/embed/QWvhKCl7WyE?enablejsapi=1&origin=https%3A%2F%2Frichardli-leveldesign.github.io&rel=0&vq=hd720",
+    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV1Uygi65EKV&page=1&high_quality=1&danmaku=0",
     thumbnail: "https://img.youtube.com/vi/QWvhKCl7WyE/hqdefault.jpg",
     alt: "Half-Life 2: Pit Stop video",
   },
@@ -152,6 +157,7 @@ const quakeSplitGalleryItems: GalleryItem[] = [
   {
     type: "video" as const,
     src: "https://www.youtube.com/embed/rH4ZXPUQPJ4?enablejsapi=1&origin=https%3A%2F%2Frichardli-leveldesign.github.io&rel=0&vq=hd720",
+    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV1Dzgi6mEKg&page=1&high_quality=1&danmaku=0",
     thumbnail: "https://img.youtube.com/vi/rH4ZXPUQPJ4/hqdefault.jpg",
     alt: "Quake 3: The Split gameplay video",
   },
@@ -167,10 +173,14 @@ const quakeSplitGalleryItems: GalleryItem[] = [
 ];
 
 export function BlackSiteGallery({ items = blackSiteGalleryItems, kind = "blacksite" }: { items?: GalleryItem[]; kind?: "blacksite" | "killTheMakers" | "hamsterballin" | "firefly" | "pitStop" | "quakeSplit" }) {
-  const { dictionary } = useLanguage();
+  const { dictionary, locale } = useLanguage();
   const content = dictionary as any;
   const galleryTitle = content.gallery[kind] || content.projects["quake-3-the-split"]?.title;
-  const galleryImages = items.map((item, index) => ({ ...item, alt: `${galleryTitle} ${item.type === "video" ? content.gallery.video : content.gallery.image} ${index + 1}` }));
+  const galleryImages = items.map((item, index) => ({
+    ...item,
+    src: locale === "zh" && item.bilibiliSrc ? item.bilibiliSrc : item.src,
+    alt: `${galleryTitle} ${item.type === "video" ? content.gallery.video : content.gallery.image} ${index + 1}`,
+  }));
   const [current, setCurrent] = useState(0);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const playerRef = useRef<any>(null);
@@ -198,7 +208,7 @@ export function BlackSiteGallery({ items = blackSiteGalleryItems, kind = "blacks
     playerRef.current?.destroy?.();
     playerRef.current = null;
 
-    if (galleryImages[current].type !== "video" || galleryImages[current].src.startsWith("/")) return;
+    if (galleryImages[current].type !== "video" || galleryImages[current].src.startsWith("/") || !galleryImages[current].src.includes("youtube.com")) return;
 
     const createPlayer = () => {
       if (!window.YT?.Player) return;
@@ -236,7 +246,7 @@ export function BlackSiteGallery({ items = blackSiteGalleryItems, kind = "blacks
       playerRef.current?.destroy?.();
       playerRef.current = null;
     };
-  }, [current]);
+  }, [current, locale]);
 
   return (
     <div className="blacksite-gallery" aria-label={`${galleryTitle} ${content.labels.gallery}`}>
@@ -247,8 +257,10 @@ export function BlackSiteGallery({ items = blackSiteGalleryItems, kind = "blacks
               <source src={galleryImages[current].src} type="video/mp4" />
               {content.labels.browserVideoUnsupported}
             </video>
-          ) : (
+          ) : galleryImages[current].src.includes("youtube.com") ? (
             <iframe id="blacksite-youtube-player" className="blacksite-gallery-video" src={galleryImages[current].src} title={galleryImages[current].alt} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+          ) : (
+            <iframe className="blacksite-gallery-video" src={galleryImages[current].src} title={galleryImages[current].alt} allow="autoplay; fullscreen" allowFullScreen />
           )
         ) : (
           <img src={galleryImages[current].src} alt={galleryImages[current].alt} />
