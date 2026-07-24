@@ -1,6 +1,6 @@
 {
   "site": { "name": "李睿驰", "title": "李睿驰 — 关卡设计师", "description": "李睿驰的关卡设计作品集。" },
-  "actions": { "switchToChinese": "切换为中文", "switchToEnglish": "Switch site to English", "downloadResume": "下载简历 PDF", "getInTouch": "联系我", "email": "发送邮件给李睿驰", "linkedin": "李睿驰的 LinkedIn", "openNavigation": "打开导航", "closeNavigation": "关闭导航", "projectAccess": "游玩 / 下载", "projectAccessHint": "获取项目" },
+  "actions": { "switchToChinese": "切换为中文", "switchToEnglish": "Switch site to English", "downloadResume": "下载简历 PDF", "getInTouch": "联系我", "email": "发送邮件给李睿驰", "linkedin": "李睿驰的 LinkedIn", "openNavigation": "打开导航", "closeNavigation": "关闭导航", "projectAccess": "游玩 / 下载", "projectAccessHint": "获取项目", "steamLink": "Steam 链接", "gameDownload": "游戏下载", "modDownload": "Mod 下载", "levelDownload": "关卡下载", "mapDownload": "地图下载" },
   "nav": { "home": "首页", "teamProjects": "团队项目", "individualProjects": "个人项目", "about": "关于我", "resume": "简历", "contact": "联系" },
   "footer": { "home": "首页", "contact": "联系", "about": "关于我" },
   "labels": { "positions": "职位", "engine": "引擎", "platform": "平台", "development": "开发信息", "description": "项目简介", "designGoals": "设计目标", "designDetails": "设计细节", "postmortem": "复盘总结", "gallery": "作品图库", "underConstruction": "正在制作", "autoPlay": "自动播放", "previous": "上一张", "next": "下一张", "chooseGallery": "选择图库内容", "showGallery": "显示图库内容", "browserVideoUnsupported": "你的浏览器不支持此视频播放器。" },

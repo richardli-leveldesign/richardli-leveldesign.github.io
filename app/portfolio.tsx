@@ -104,7 +104,15 @@ function ProjectDetail({ slug }: { slug: string }) {
     "quake-3-the-split": { href: "/downloads/Quake3.zip", filename: "Quake3.zip" }
   };
   const projectDownload = projectDownloads[slug];
-  const projectAccess = <><span>{content.actions.projectAccessHint}</span><strong>{content.actions.projectAccess}</strong><i aria-hidden="true">↗</i></>;
+  const projectActionLabels: Record<string, string> = {
+    hamsterballin: content.actions.steamLink,
+    "kill-the-makers": content.actions.gameDownload,
+    firefly: content.actions.modDownload,
+    blacksite: content.actions.levelDownload,
+    "pit-stop": content.actions.levelDownload,
+    "quake-3-the-split": content.actions.mapDownload
+  };
+  const projectAccess = <><span>{content.actions.projectAccessHint}</span><strong>{projectActionLabels[slug] ?? content.actions.projectAccess}</strong><i aria-hidden="true">↗</i></>;
   let imageIndex = 0;
   return <><section className="project-hero blacksite-hero"><img src={heroAssets[slug]} alt={project.coverAlt} /><div className="project-hero-shade" /><div className="project-hero-copy"><span className="eyebrow">{project.number} / {project.engine}</span><h1>{project.title}</h1><p>{project.heroDescription}</p></div>{projectDownload ? <a className="project-hero-action" href={projectDownload.href} download={projectDownload.external ? undefined : projectDownload.filename} target={projectDownload.external ? "_blank" : undefined} rel={projectDownload.external ? "noreferrer" : undefined}>{projectAccess}</a> : <button className="project-hero-action" type="button" disabled>{projectAccess}</button>}</section><div className={`blacksite-page ${slug}-page`}>
     <section className="blacksite-overview"><div className="blacksite-about-media">{media}</div><dl>{project.info.map((values: string[], index: number) => <div key={infoLabels[index]}><dt>{infoLabels[index]}</dt><dd>{values.map((value) => <span key={value}>{value}<br /></span>)}</dd></div>)}</dl></section>
