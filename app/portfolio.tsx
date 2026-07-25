@@ -82,7 +82,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
 }
 
 export function HomePage() { return <SiteShell activePath="/"><HomeContent /></SiteShell>; }
-function HomeContent() { const { dictionary } = useLanguage(); return <><section className="home-intro"><p className="eyebrow">{(dictionary as any).home.eyebrow}</p></section><section className="work-section" id="work"><div className="project-grid">{projects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div></section></>; }
+function HomeContent() { const { dictionary } = useLanguage(); const homeProjectOrder = ["firefly", "pit-stop", "quake-3-the-split", "blacksite", "hamsterballin", "kill-the-makers"]; const homeProjects = homeProjectOrder.map((slug) => projects.find((project) => project.slug === slug)).filter((project): project is (typeof projects)[number] => Boolean(project)); return <><section className="home-intro"><p className="eyebrow">{(dictionary as any).home.eyebrow}</p></section><section className="work-section" id="work"><div className="project-grid">{homeProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div></section></>; }
 
 export function ProjectsPage() { const { dictionary } = useLanguage(); const content = dictionary as any; return <SiteShell activePath="/projects"><section className="page-intro"><span className="eyebrow">{content.projectsIndex.eyebrow}</span><h1>{content.projectsIndex.headline}<br /><em>{content.projectsIndex.headlineEmphasis}</em></h1><p>{content.projectsIndex.description}</p></section><section className="project-index">{projects.map((project) => <ProjectCard key={project.slug} project={project} />)}</section></SiteShell>; }
 
