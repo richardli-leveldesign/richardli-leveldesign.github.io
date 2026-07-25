@@ -22,7 +22,7 @@ const blackSiteGalleryItems: GalleryItem[] = [
   {
     type: "video" as const,
     src: "https://www.youtube.com/embed/7fnmoxMbTj8?enablejsapi=1&origin=https%3A%2F%2Frichardli-leveldesign.github.io&rel=0&vq=hd720",
-    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV12mgi6GESd&page=1&high_quality=1&danmaku=0",
+    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV12mgi6GESd&page=1&high_quality=1&danmaku=0&autoplay=0",
     thumbnail: "https://img.youtube.com/vi/7fnmoxMbTj8/hqdefault.jpg",
     alt: "Black Site video",
   },
@@ -88,7 +88,7 @@ const hamsterballinGalleryItems: GalleryItem[] = [
   {
     type: "video" as const,
     src: "https://www.youtube.com/embed/gUAml3nPHnU?enablejsapi=1&origin=https%3A%2F%2Frichardli-leveldesign.github.io&rel=0&vq=hd720",
-    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV11Ugi6rE2X&page=1&high_quality=1&danmaku=0",
+    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV11Ugi6rE2X&page=1&high_quality=1&danmaku=0&autoplay=0",
     thumbnail: "https://img.youtube.com/vi/gUAml3nPHnU/hqdefault.jpg",
     alt: "Hamsterballin' gameplay video",
   },
@@ -123,7 +123,7 @@ const fireflyGalleryItems: GalleryItem[] = [
   {
     type: "video" as const,
     src: "https://www.youtube.com/embed/N-Jp-nm15Kg?enablejsapi=1&origin=https%3A%2F%2Frichardli-leveldesign.github.io&rel=0&vq=hd720",
-    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV12mgi6GEH2&page=1&high_quality=1&danmaku=0",
+    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV12mgi6GEH2&page=1&high_quality=1&danmaku=0&autoplay=0",
     thumbnail: "https://img.youtube.com/vi/N-Jp-nm15Kg/hqdefault.jpg",
     alt: "Starfield: Firefly video",
   },
@@ -141,7 +141,7 @@ const pitStopGalleryItems: GalleryItem[] = [
   {
     type: "video" as const,
     src: "https://www.youtube.com/embed/QWvhKCl7WyE?enablejsapi=1&origin=https%3A%2F%2Frichardli-leveldesign.github.io&rel=0&vq=hd720",
-    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV1Uygi65EKV&page=1&high_quality=1&danmaku=0",
+    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV1Uygi65EKV&page=1&high_quality=1&danmaku=0&autoplay=0",
     thumbnail: "https://img.youtube.com/vi/QWvhKCl7WyE/hqdefault.jpg",
     alt: "Half-Life 2: Pit Stop video",
   },
@@ -157,7 +157,7 @@ const quakeSplitGalleryItems: GalleryItem[] = [
   {
     type: "video" as const,
     src: "https://www.youtube.com/embed/rH4ZXPUQPJ4?enablejsapi=1&origin=https%3A%2F%2Frichardli-leveldesign.github.io&rel=0&vq=hd720",
-    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV1Dzgi6mEKg&page=1&high_quality=1&danmaku=0",
+    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV1Dzgi6mEKg&page=1&high_quality=1&danmaku=0&autoplay=0",
     thumbnail: "https://img.youtube.com/vi/rH4ZXPUQPJ4/hqdefault.jpg",
     alt: "Quake 3: The Split gameplay video",
   },
@@ -260,7 +260,7 @@ export function BlackSiteGallery({ items = blackSiteGalleryItems, kind = "blacks
           ) : galleryImages[current].src.includes("youtube.com") ? (
             <iframe id="blacksite-youtube-player" className="blacksite-gallery-video" src={galleryImages[current].src} title={galleryImages[current].alt} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
           ) : (
-            <iframe className="blacksite-gallery-video" src={galleryImages[current].src} title={galleryImages[current].alt} allow="autoplay; fullscreen" allowFullScreen />
+            <iframe className="blacksite-gallery-video" src={galleryImages[current].src} title={galleryImages[current].alt} allow="fullscreen" allowFullScreen />
           )
         ) : (
           <img src={galleryImages[current].src} alt={galleryImages[current].alt} />
