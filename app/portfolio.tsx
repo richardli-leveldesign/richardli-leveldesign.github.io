@@ -29,6 +29,11 @@ const heroAssets: Record<string, string> = {
   "quake-3-the-split": projects[5].image
 };
 
+const levelOverviewAssets: Record<string, string> = {
+  blacksite: "/level-overviews/black-site-overview.png",
+  "pit-stop": "/level-overviews/pit-stop-overview.jpg"
+};
+
 function DocumentMetadata({ activePath }: { activePath: string }) {
   const { dictionary } = useLanguage();
   const content = dictionary as any;
@@ -117,7 +122,7 @@ function ProjectDetail({ slug }: { slug: string }) {
   return <><section className="project-hero blacksite-hero"><img src={heroAssets[slug]} alt={project.coverAlt} /><div className="project-hero-shade" /><div className="project-hero-copy"><span className="eyebrow">{project.number} / {project.engine}</span><h1>{project.title}</h1><p>{project.heroDescription}</p></div>{projectDownload ? <a className="project-hero-action" href={projectDownload.href} download={projectDownload.external ? undefined : projectDownload.filename} target={projectDownload.external ? "_blank" : undefined} rel={projectDownload.external ? "noreferrer" : undefined}>{projectAccess}</a> : <button className="project-hero-action" type="button" disabled>{projectAccess}</button>}</section><div className={`blacksite-page ${slug}-page`}>
     <section className="blacksite-overview"><div className="blacksite-about-media">{media}</div><dl>{project.info.map((values: string[], index: number) => <div key={infoLabels[index]}><dt>{infoLabels[index]}</dt><dd>{values.map((value) => <span key={value}>{value}<br /></span>)}</dd></div>)}</dl></section>
     <section className="blacksite-section"><span className="eyebrow">{content.labels.description}</span><p className="blacksite-lead">{project.description.lead}</p>{project.description.paragraphs.map((paragraph: string) => <p key={paragraph}>{paragraph}</p>)}</section>
-    <section className="blacksite-section"><span className="eyebrow">{content.labels.designGoals}</span><div className="blacksite-goals">{project.goals.map((goal: any, index: number) => <article key={goal.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{goal.title}</h3><p>{goal.body}</p></article>)}</div></section>
+    <section className="blacksite-section"><span className="eyebrow">{content.labels.designGoals}</span><div className="blacksite-goals">{project.goals.map((goal: any, index: number) => <article key={goal.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{goal.title}</h3><p>{goal.body}</p></article>)}</div></section>{levelOverviewAssets[slug] && <section className="blacksite-section level-overview-section"><span className="eyebrow">{content.labels.levelOverview}</span><img className="level-overview-map" src={levelOverviewAssets[slug]} alt={`${project.title} ${content.labels.levelOverview}`} /></section>}
     <section className="blacksite-section"><span className="eyebrow">{content.labels.designDetails}</span><div className="blacksite-detail-copy">{project.details.map((item: any, index: number) => { if (item.type === "heading") return <h3 key={`${item.text}-${index}`}>{item.text}</h3>; if (item.type === "image") { const src = detailAssets[slug][imageIndex++]; return <img key={`${item.alt}-${index}`} className={slug === "kill-the-makers" ? "kill-makers-detail-image" : "blacksite-detail-image"} src={src} alt={item.alt} />; } return <p key={`${item.text}-${index}`}>{item.text}</p>; })}</div></section>
     <section className="blacksite-section blacksite-postmortem"><span className="eyebrow">{content.labels.postmortem}</span><div className="postmortem-grid">{project.postmortem.map((card: any) => <article key={card.title}><h3>{card.title}</h3><ul>{card.items.map((item: string) => <li key={item}>{item}</li>)}</ul></article>)}</div></section>
     <section className="blacksite-section blacksite-gallery-section"><span className="eyebrow">{content.labels.gallery}</span><ProjectGallery slug={slug} /></section>
