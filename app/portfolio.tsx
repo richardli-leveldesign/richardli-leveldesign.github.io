@@ -108,6 +108,7 @@ function ProjectDetail({ slug }: { slug: string }) {
   const media = slug === "overload" ? <img className="blacksite-about-video" src="/overload/overview.jpg" alt={project.mediaAlt} /> : slug === "firefly" ? <img className="blacksite-about-video" src="/firefly-video-placeholder.png" alt={project.mediaAlt} /> : slug === "quake-3-the-split" ? <img className="blacksite-about-video" src={heroAssets[slug]} alt={project.mediaAlt} /> : <video className="blacksite-about-video" controls playsInline preload="metadata" poster={slug === "blacksite" ? "/LiR_HL2_DesignGoals-poster.jpg" : slug === "kill-the-makers" ? "/kill-the-makers-main-capsule.png" : slug === "pit-stop" ? heroAssets[slug] : "/hamsterballin-trailer-poster.png"}><source src={slug === "blacksite" ? "/LiR_HL2_DesignGoals.mp4" : slug === "kill-the-makers" ? "/kill-the-makers-trailer.mp4" : slug === "pit-stop" ? "/pit-stop-trailer.mp4" : "/hamsterballin-gameplay-trailer.mp4"} type="video/mp4" />{content.labels.browserVideoUnsupported}</video>;
   const infoLabels = [content.labels.positions, content.labels.engine, content.labels.platform, content.labels.development];
   const projectDownloads: Record<string, { href: string; filename?: string; external?: boolean }> = {
+    overload: { href: "https://steamcommunity.com/sharedfiles/filedetails/?id=3836424283", external: true },
     hamsterballin: { href: "https://store.steampowered.com/app/4319370/Hamsterballin/", external: true },
     "kill-the-makers": { href: "/downloads/KilltheMaker_launch.zip", filename: "KilltheMaker_launch.zip" },
     blacksite: { href: "/downloads/Black%20Site.zip", filename: "Black Site.zip" },
@@ -117,6 +118,7 @@ function ProjectDetail({ slug }: { slug: string }) {
   };
   const projectDownload = projectDownloads[slug];
   const projectActionLabels: Record<string, string> = {
+    overload: project.workshopLabel,
     hamsterballin: content.actions.steamLink,
     "kill-the-makers": content.actions.gameDownload,
     firefly: content.actions.modDownload,
