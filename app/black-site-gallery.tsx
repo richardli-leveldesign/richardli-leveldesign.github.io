@@ -210,8 +210,9 @@ export function BlackSiteGallery({ items = blackSiteGalleryItems, kind = "blacks
 
     if (galleryImages[current].type !== "video" || galleryImages[current].src.startsWith("/") || !galleryImages[current].src.includes("youtube.com")) return;
 
+    let active = true;
     const createPlayer = () => {
-      if (!window.YT?.Player) return;
+      if (!active || !window.YT?.Player) return;
       playerRef.current = new window.YT.Player("blacksite-youtube-player", {
         events: {
           onReady: (event: any) => event.target.setPlaybackQuality?.("hd720"),
@@ -243,6 +244,7 @@ export function BlackSiteGallery({ items = blackSiteGalleryItems, kind = "blacks
     }
 
     return () => {
+      active = false;
       playerRef.current?.destroy?.();
       playerRef.current = null;
     };
@@ -258,7 +260,7 @@ export function BlackSiteGallery({ items = blackSiteGalleryItems, kind = "blacks
               {content.labels.browserVideoUnsupported}
             </video>
           ) : galleryImages[current].src.includes("youtube.com") ? (
-            <iframe id="blacksite-youtube-player" className="blacksite-gallery-video" src={galleryImages[current].src} title={galleryImages[current].alt} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+            <iframe key={galleryImages[current].src} id="blacksite-youtube-player" className="blacksite-gallery-video" src={galleryImages[current].src} title={galleryImages[current].alt} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
           ) : (
             <iframe className="blacksite-gallery-video" src={galleryImages[current].src} title={galleryImages[current].alt} allow="fullscreen" allowFullScreen />
           )
@@ -310,10 +312,19 @@ export function QuakeSplitGallery() {
   return <BlackSiteGallery items={quakeSplitGalleryItems} kind="quakeSplit" />;
 }
 
-const overloadGalleryItems: GalleryItem[] = [5, 6, 7, 8, 3, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map((number) => {
-  const src = `/overload/image${number}.jpg`;
-  return { type: "image", src, thumbnail: src, alt: "" };
-});
+const overloadGalleryItems: GalleryItem[] = [
+  {
+    type: "video",
+    src: "https://www.youtube.com/embed/624x73BOBSc?enablejsapi=1&origin=https%3A%2F%2Fwww.ruichili.net&rel=0",
+    bilibiliSrc: "https://player.bilibili.com/player.html?bvid=BV14BC6zDEh4&page=1&high_quality=1&danmaku=0&autoplay=0",
+    thumbnail: "/overload/overview.jpg",
+    alt: "Overload video",
+  },
+  ...[5, 6, 7, 8, 3, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map((number) => {
+    const src = `/overload/image${number}.jpg`;
+    return { type: "image" as const, src, thumbnail: src, alt: "" };
+  }),
+];
 
 export function OverloadGallery() {
   return <BlackSiteGallery items={overloadGalleryItems} kind="overload" />;
