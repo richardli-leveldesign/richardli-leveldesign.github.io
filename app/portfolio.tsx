@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
-import { BlackSiteGallery, FireflyGallery, HamsterballinGallery, KillTheMakersGallery, PitStopGallery, QuakeSplitGallery } from "./black-site-gallery";
+import { OverloadGallery, BlackSiteGallery, FireflyGallery, HamsterballinGallery, KillTheMakersGallery, PitStopGallery, QuakeSplitGallery } from "./black-site-gallery";
 import { useLanguage } from "./i18n";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileHeader } from "./mobile-header";
@@ -12,6 +12,7 @@ import { projects } from "./projects-data";
 export { projects } from "./projects-data";
 
 const detailAssets: Record<string, string[]> = {
+  overload: ["/overload/image1.jpg", "/overload/image2.jpg", "/overload/image3.jpg", "/overload/image4.jpg"],
   hamsterballin: ["/hamsterballin-details/image1.png", "/hamsterballin-details/image2.png", "/hamsterballin-details/image3.jpeg", "/hamsterballin-details/image4.png", "/hamsterballin-details/image5.png"],
   firefly: ["/firefly-details/image1.jpeg", "/firefly-details/image2.jpeg", "/firefly-details/image3.jpeg", "/firefly-details/image4.jpeg", "/firefly-details/image5.jpeg", "/firefly-details/image6.jpeg"],
   blacksite: ["/black-site-details/image1.jpeg", "/black-site-details/image2.jpeg", "/black-site-details/image3.jpeg", "/black-site-details/image4.jpeg", "/black-site-details/image5.jpeg", "/black-site-details/image6.jpeg", "/black-site-details/image7.jpeg"],
@@ -21,6 +22,7 @@ const detailAssets: Record<string, string[]> = {
 };
 
 const heroAssets: Record<string, string> = {
+  overload: "/overload/image9.jpg",
   hamsterballin: "/hamsterballin-hero.png",
   firefly: projects[1].image,
   blacksite: projects[2].image,
@@ -64,7 +66,7 @@ export function SiteShell({ children, activePath = "/" }: { children: ReactNode;
   const visibleProjects = projects.filter((project) => !project.underConstruction).map((project) => ({ slug: project.slug, number: project.number, title: content.projects[project.slug].title }));
   const projectGroups = [
     { label: content.nav.teamProjects, projects: visibleProjects.filter((project) => project.slug === "kill-the-makers" || project.slug === "hamsterballin") },
-    { label: content.nav.individualProjects, projects: visibleProjects.filter((project) => project.slug === "firefly" || project.slug === "blacksite" || project.slug === "pit-stop" || project.slug === "quake-3-the-split") }
+    { label: content.nav.individualProjects, projects: visibleProjects.filter((project) => project.slug === "firefly" || project.slug === "blacksite" || project.slug === "pit-stop" || project.slug === "quake-3-the-split" || project.slug === "overload") }
   ];
   const groupActive = (group: (typeof projectGroups)[number]) => group.projects.some((project) => activePath === `/projects/${project.slug}`) ? "active" : "";
   return <div className="site-shell">
@@ -92,7 +94,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
 }
 
 export function HomePage() { return <SiteShell activePath="/"><HomeContent /></SiteShell>; }
-function HomeContent() { const { dictionary } = useLanguage(); const content = dictionary as any; const projectBySlug = (slug: string) => projects.find((project) => project.slug === slug); const personalProjects = ["firefly", "pit-stop", "quake-3-the-split", "blacksite"].map(projectBySlug).filter((project): project is (typeof projects)[number] => Boolean(project)); const teamProjects = ["hamsterballin", "kill-the-makers"].map(projectBySlug).filter((project): project is (typeof projects)[number] => Boolean(project)); const projectGroup = (title: string, items: (typeof projects)[number][]) => <section className="home-project-group"><h2 className="home-project-heading">{title}</h2><div className="project-grid home-project-grid">{items.map((project) => <ProjectCard key={project.slug} project={project} />)}</div></section>; return <><section className="home-intro"><p className="eyebrow">{content.home.eyebrow}</p></section><section className="work-section" id="work">{projectGroup(content.home.personalProjects, personalProjects)}{projectGroup(content.home.teamProjects, teamProjects)}</section></>; }
+function HomeContent() { const { dictionary } = useLanguage(); const content = dictionary as any; const projectBySlug = (slug: string) => projects.find((project) => project.slug === slug); const personalProjects = ["firefly", "pit-stop", "quake-3-the-split", "blacksite", "overload"].map(projectBySlug).filter((project): project is (typeof projects)[number] => Boolean(project)); const teamProjects = ["hamsterballin", "kill-the-makers"].map(projectBySlug).filter((project): project is (typeof projects)[number] => Boolean(project)); const projectGroup = (title: string, items: (typeof projects)[number][]) => <section className="home-project-group"><h2 className="home-project-heading">{title}</h2><div className="project-grid home-project-grid">{items.map((project) => <ProjectCard key={project.slug} project={project} />)}</div></section>; return <><section className="home-intro"><p className="eyebrow">{content.home.eyebrow}</p></section><section className="work-section" id="work">{projectGroup(content.home.personalProjects, personalProjects)}{projectGroup(content.home.teamProjects, teamProjects)}</section></>; }
 
 export function ProjectsPage() { const { dictionary } = useLanguage(); const content = dictionary as any; return <SiteShell activePath="/projects"><section className="page-intro"><span className="eyebrow">{content.projectsIndex.eyebrow}</span><h1>{content.projectsIndex.headline}<br /><em>{content.projectsIndex.headlineEmphasis}</em></h1><p>{content.projectsIndex.description}</p></section><section className="project-index">{projects.map((project) => <ProjectCard key={project.slug} project={project} />)}</section></SiteShell>; }
 
@@ -103,7 +105,7 @@ function ProjectDetail({ slug }: { slug: string }) {
   const content = dictionary as any;
   const project = content.projects[slug];
   if (!project?.description) return null;
-  const media = slug === "firefly" ? <img className="blacksite-about-video" src="/firefly-video-placeholder.png" alt={project.mediaAlt} /> : slug === "quake-3-the-split" ? <img className="blacksite-about-video" src={heroAssets[slug]} alt={project.mediaAlt} /> : <video className="blacksite-about-video" controls playsInline preload="metadata" poster={slug === "blacksite" ? "/LiR_HL2_DesignGoals-poster.jpg" : slug === "kill-the-makers" ? "/kill-the-makers-main-capsule.png" : slug === "pit-stop" ? heroAssets[slug] : "/hamsterballin-trailer-poster.png"}><source src={slug === "blacksite" ? "/LiR_HL2_DesignGoals.mp4" : slug === "kill-the-makers" ? "/kill-the-makers-trailer.mp4" : slug === "pit-stop" ? "/pit-stop-trailer.mp4" : "/hamsterballin-gameplay-trailer.mp4"} type="video/mp4" />{content.labels.browserVideoUnsupported}</video>;
+  const media = slug === "overload" ? <img className="blacksite-about-video" src="/overload/image10.jpg" alt={project.mediaAlt} /> : slug === "firefly" ? <img className="blacksite-about-video" src="/firefly-video-placeholder.png" alt={project.mediaAlt} /> : slug === "quake-3-the-split" ? <img className="blacksite-about-video" src={heroAssets[slug]} alt={project.mediaAlt} /> : <video className="blacksite-about-video" controls playsInline preload="metadata" poster={slug === "blacksite" ? "/LiR_HL2_DesignGoals-poster.jpg" : slug === "kill-the-makers" ? "/kill-the-makers-main-capsule.png" : slug === "pit-stop" ? heroAssets[slug] : "/hamsterballin-trailer-poster.png"}><source src={slug === "blacksite" ? "/LiR_HL2_DesignGoals.mp4" : slug === "kill-the-makers" ? "/kill-the-makers-trailer.mp4" : slug === "pit-stop" ? "/pit-stop-trailer.mp4" : "/hamsterballin-gameplay-trailer.mp4"} type="video/mp4" />{content.labels.browserVideoUnsupported}</video>;
   const infoLabels = [content.labels.positions, content.labels.engine, content.labels.platform, content.labels.development];
   const projectDownloads: Record<string, { href: string; filename?: string; external?: boolean }> = {
     hamsterballin: { href: "https://store.steampowered.com/app/4319370/Hamsterballin/", external: true },
@@ -125,7 +127,7 @@ function ProjectDetail({ slug }: { slug: string }) {
   const projectAccess = <><span>{content.actions.projectAccessHint}</span><strong>{projectActionLabels[slug] ?? content.actions.projectAccess}</strong><i aria-hidden="true">↗</i></>;
   const overviewLabel = slug === "quake-3-the-split" ? content.labels.mapOverview : content.labels.levelOverview;
   let imageIndex = 0;
-  return <><section className="project-hero blacksite-hero"><img src={heroAssets[slug]} alt={project.coverAlt} /><div className="project-hero-shade" /><div className="project-hero-copy"><span className="eyebrow">{project.number} / {project.engine}</span><h1>{project.title}</h1><p>{project.heroDescription}</p></div>{projectDownload ? <a className="project-hero-action" href={projectDownload.href} download={projectDownload.external ? undefined : projectDownload.filename} target={projectDownload.external ? "_blank" : undefined} rel={projectDownload.external ? "noreferrer" : undefined}>{projectAccess}</a> : <button className="project-hero-action" type="button" disabled>{projectAccess}</button>}</section><div className={`blacksite-page ${slug}-page`}>
+  return <><section className="project-hero blacksite-hero"><img src={heroAssets[slug]} alt={project.coverAlt} /><div className="project-hero-shade" /><div className="project-hero-copy"><span className="eyebrow">{project.number} / {project.engine}</span><h1>{project.title}</h1><p>{project.heroDescription}</p></div>{projectDownload ? <a className="project-hero-action" href={projectDownload.href} download={projectDownload.external ? undefined : projectDownload.filename} target={projectDownload.external ? "_blank" : undefined} rel={projectDownload.external ? "noreferrer" : undefined}>{projectAccess}</a> : null}</section><div className={`blacksite-page ${slug}-page`}>
     <section className="blacksite-overview"><div className="blacksite-about-media">{media}</div><dl>{project.info.map((values: string[], index: number) => <div key={infoLabels[index]}><dt>{infoLabels[index]}</dt><dd>{values.map((value) => <span key={value}>{value}<br /></span>)}</dd></div>)}</dl></section>
     <section className="blacksite-section"><span className="eyebrow">{content.labels.description}</span><p className="blacksite-lead">{project.description.lead}</p>{project.description.paragraphs.map((paragraph: string) => <p key={paragraph}>{paragraph}</p>)}</section>
     <section className="blacksite-section"><span className="eyebrow">{content.labels.designGoals}</span><div className="blacksite-goals">{project.goals.map((goal: any, index: number) => <article key={goal.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{goal.title}</h3><p>{goal.body}</p></article>)}</div></section>{levelOverviewAssets[slug] && <section className="blacksite-section level-overview-section"><span className="eyebrow">{overviewLabel}</span><div className="level-overview-list">{levelOverviewAssets[slug].map((overview) => <figure className="level-overview-item" key={overview.src}><img className="level-overview-map" src={overview.src} alt={`${project.title} ${overview.label ? content.labels[overview.label] : overviewLabel}`} />{overview.label && <figcaption>{content.labels[overview.label]}</figcaption>}</figure>)}</div></section>}
@@ -135,7 +137,7 @@ function ProjectDetail({ slug }: { slug: string }) {
   </div></>;
 }
 
-function ProjectGallery({ slug }: { slug: string }) { if (slug === "blacksite") return <BlackSiteGallery />; if (slug === "kill-the-makers") return <KillTheMakersGallery />; if (slug === "hamsterballin") return <HamsterballinGallery />; if (slug === "pit-stop") return <PitStopGallery />; if (slug === "quake-3-the-split") return <QuakeSplitGallery />; return <FireflyGallery />; }
+function ProjectGallery({ slug }: { slug: string }) { if (slug === "overload") return <OverloadGallery />; if (slug === "blacksite") return <BlackSiteGallery />; if (slug === "kill-the-makers") return <KillTheMakersGallery />; if (slug === "hamsterballin") return <HamsterballinGallery />; if (slug === "pit-stop") return <PitStopGallery />; if (slug === "quake-3-the-split") return <QuakeSplitGallery />; return <FireflyGallery />; }
 
 export function AboutPage() { return <SiteShell activePath="/about"><AboutContent /></SiteShell>; }
 function AboutContent() { const { dictionary } = useLanguage(); const content = (dictionary as any).about; const actions = (dictionary as any).actions; return <><section className="about-custom-hero"><div><span className="eyebrow">{content.eyebrow}</span><h1>{content.headline}</h1></div><img src="/about-richard.jpg" alt={content.portraitAlt} /></section><section className="about-custom-story"><div className="about-custom-copy"><span className="eyebrow">{content.playerEyebrow}</span>{content.paragraphs.map((paragraph: string) => <p key={paragraph}>{paragraph}</p>)}<h2>{content.statement}<br /><em>{content.statementEmphasis}</em></h2></div><figure><img src="/about-handhelds.jpg" alt={content.handheldAlt} /></figure></section><section className="about-custom-interests"><article><span className="eyebrow">{content.racingEyebrow}</span><h2>{content.racingTitle}<br /><em>{content.racingEmphasis}</em></h2><p>{content.racingText}</p></article><article><span className="eyebrow">{content.esportsEyebrow}</span><h2>{content.esportsTitle}<br /><em>{content.esportsEmphasis}</em></h2><p>{content.esportsText}</p></article></section><section className="about-custom-close"><span className="eyebrow">{content.closeEyebrow}</span><p>{content.closeText}</p><a className="text-link" href="mailto:ruichil1030@gmail.com">{actions.getInTouch} <span>↗</span></a></section></>; }

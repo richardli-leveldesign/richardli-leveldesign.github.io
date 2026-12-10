@@ -172,14 +172,14 @@ const quakeSplitGalleryItems: GalleryItem[] = [
   }),
 ];
 
-export function BlackSiteGallery({ items = blackSiteGalleryItems, kind = "blacksite" }: { items?: GalleryItem[]; kind?: "blacksite" | "killTheMakers" | "hamsterballin" | "firefly" | "pitStop" | "quakeSplit" }) {
+export function BlackSiteGallery({ items = blackSiteGalleryItems, kind = "blacksite" }: { items?: GalleryItem[]; kind?: "blacksite" | "killTheMakers" | "hamsterballin" | "firefly" | "pitStop" | "quakeSplit" | "overload" }) {
   const { dictionary, locale } = useLanguage();
   const content = dictionary as any;
-  const galleryTitle = content.gallery[kind] || content.projects["quake-3-the-split"]?.title;
+  const galleryTitle = content.gallery[kind] || content.projects[kind]?.title || content.projects["quake-3-the-split"]?.title;
   const galleryImages = items.map((item, index) => ({
     ...item,
     src: locale === "zh" && item.bilibiliSrc ? item.bilibiliSrc : item.src,
-    alt: `${galleryTitle} ${item.type === "video" ? content.gallery.video : content.gallery.image} ${index + 1}`,
+    alt: content.projects[kind]?.galleryAlts?.[index] ?? `${galleryTitle} ${item.type === "video" ? content.gallery.video : content.gallery.image} ${index + 1}`,
   }));
   const [current, setCurrent] = useState(0);
   const [videoPlaying, setVideoPlaying] = useState(false);
@@ -308,4 +308,13 @@ export function PitStopGallery() {
 
 export function QuakeSplitGallery() {
   return <BlackSiteGallery items={quakeSplitGalleryItems} kind="quakeSplit" />;
+}
+
+const overloadGalleryItems: GalleryItem[] = [5, 6, 7, 8, 3, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map((number) => {
+  const src = `/overload/image${number}.jpg`;
+  return { type: "image", src, thumbnail: src, alt: "" };
+});
+
+export function OverloadGallery() {
+  return <BlackSiteGallery items={overloadGalleryItems} kind="overload" />;
 }

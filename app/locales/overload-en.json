@@ -1,0 +1,138 @@
+{
+  "number": "07",
+  "title": "Dying Light: Overload",
+  "engine": "Dying Light Developer Tools",
+  "role": "Level Designer",
+  "coverAlt": "An airdrop marked by red smoke above the streets of Old Town",
+  "heroDescription": "Cross the sewers, pick a signal tower from the Old Town skyline, and recover the supplies that drop after each overload.",
+  "mediaAlt": "Rooftops overlooking the waterfront and a radio mast in Old Town",
+  "info": [
+    [
+      "Level Designer"
+    ],
+    [
+      "Dying Light Developer Tools"
+    ],
+    [
+      "PC"
+    ],
+    [
+      "Finished December 2026"
+    ]
+  ],
+  "description": {
+    "lead": "Overload is a custom single-player level for Dying Light. It takes place after Crane reaches Old Town and before Jade’s death.",
+    "paragraphs": [
+      "At a nearby safe house, Crane gets a call from Jade. The survivors have intercepted intelligence on a supply route used by Rais’s men. Jade asks Crane to disable the three signal towers that keep them in touch across town. Crane can tackle the towers in any order. Each overload triggers an airdrop, and he must recover its supplies."
+    ]
+  },
+  "goals": [
+    {
+      "title": "Combine Parkour with Environmental Puzzles",
+      "body": "Players adjust the water level in the sewers to raise floating planks or expose climbable pipes, then use them to cross gaps and reach new platforms."
+    },
+    {
+      "title": "Guide Players Through a Nonlinear Town",
+      "body": "Players choose the order of the three towers and plan their own routes across rooftops or through the streets. Each drop site lies along one possible route toward another tower."
+    },
+    {
+      "title": "Vary Mission Pacing by Requiring Players to Enter Dangerous Areas",
+      "body": "After overloading each signal tower, players must enter a dangerous area to recover the supplies. These pickups create moments of tension between stretches of open-ended traversal."
+    }
+  ],
+  "details": [
+    {
+      "type": "heading",
+      "text": "Combine Parkour with Environmental Puzzles"
+    },
+    {
+      "type": "paragraph",
+      "text": "I used the Movie feature in the Dying Light Developer Tools to create the environmental changes. I give players a clear goal by making the exit visible from the entrance of each parkour room. To guide them toward their next objective, I place enemies and interactive objects along the route. These give players smaller tasks that draw their attention and encourage them to move forward."
+    },
+    {
+      "type": "image",
+      "alt": "Annotated sewer chamber showing the exit and points of interest"
+    },
+    {
+      "type": "paragraph",
+      "text": "In some sections, I give players multiple routes to the same objective. Easier routes take longer, while faster routes require more precise parkour skills."
+    },
+    {
+      "type": "image",
+      "alt": "Two parkour routes marked across the sewer platforms"
+    },
+    {
+      "type": "heading",
+      "text": "Guide Players Through a Nonlinear Town"
+    },
+    {
+      "type": "paragraph",
+      "text": "From the first rooftop, players can see all three signal towers, choose one as their first objective, and plan an approach across the rooftops or through the streets."
+    },
+    {
+      "type": "image",
+      "alt": "The first rooftop view overlooking the town and its towers"
+    },
+    {
+      "type": "paragraph",
+      "text": "Overloading a tower triggers an airdrop at a site positioned along a route from that tower toward another. The drop gives players an immediate destination and a reason to travel through the space between the towers. By the time they recover the supplies, they have already made progress toward another tower, making it a natural next choice. Players can follow that suggestion or choose a different tower and plan a new route from the drop site."
+    },
+    {
+      "type": "image",
+      "alt": "Red smoke marking the supply drop in town"
+    },
+    {
+      "type": "heading",
+      "text": "Vary Mission Pacing by Requiring Players to Enter Dangerous Areas"
+    },
+    {
+      "type": "paragraph",
+      "text": "On the way to a signal tower, players can use the rooftops to keep their distance from the infected. Once they overload the tower, they must enter a dangerous area to recover the airdrop supplies. The crate gives them a fixed destination, so they have to decide how to get close enough to collect the supplies and how to get back out. After the pickup, players can return to the rooftops and choose their route toward another tower. This alternates stretches of free movement with shorter, more tense encounters around the airdrops."
+    }
+  ],
+  "postmortem": [
+    {
+      "title": "What Went Well",
+      "items": [
+        "The water-level puzzles tied problem-solving to parkour by letting players raise floating planks or expose climbable pipes to cross gaps.",
+        "The rooftops and streets gave players several ways to travel between towers, and the supply drops gave those routes a purpose.",
+        "The view from the first rooftop helped players connect Jade’s instructions to three visible landmarks before choosing a route."
+      ]
+    },
+    {
+      "title": "What Went Wrong",
+      "items": [
+        "The sewer puzzles and the town’s tower objectives had little in common, so the two sections felt like separate levels.",
+        "My limited familiarity with Dying Light’s character, camera, and controls made it harder to design parkour routes that felt as fluid as I intended.",
+        "I was still learning the engine and couldn’t finish some of the cinematic moments I had planned."
+      ]
+    },
+    {
+      "title": "What I Learned",
+      "items": [
+        "Testing complete routes with Dying Light’s movement controls early in the blockout would help me space jumps and climbs so players can maintain momentum.",
+        "A traversal puzzle is easier to understand when players can see how turning a valve brings a plank within jumping distance or reveals a pipe they can climb.",
+        "A fixed pickup objective can still leave room for exploration. Once players recover the supplies, several routes let them choose how to approach the next tower."
+      ]
+    }
+  ],
+  "metaTitle": "Dying Light: Overload | Ruichi Li",
+  "galleryAlts": [
+    "A sewer chamber viewed through a circular pipe",
+    "A wooden platform below a pipe opening in the sewer",
+    "Scaffolding and suspended platforms above the sewer water",
+    "An interior room with a doorway leading farther into the building",
+    "A view across Old Town from a rooftop zipline",
+    "Red airdrop smoke rising above a round rooftop structure",
+    "Waterfront rooftops and a signal tower at sunset",
+    "A survivor encounter in a sunlit square",
+    "A narrow street leading toward an archway",
+    "Infected gathering in an open market square",
+    "Crane crossing a pipe between rooftops",
+    "The signal tower’s green control screen",
+    "Radio equipment beside a signal mast",
+    "A coastal road and a bus below the cliffs",
+    "Looking down from a rooftop toward a burning structure"
+  ],
+  "metaDescription": "Cross the sewers, pick a signal tower from the Old Town skyline, and recover the supplies that drop after each overload."
+}
